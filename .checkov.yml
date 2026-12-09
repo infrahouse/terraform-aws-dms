@@ -13,5 +13,20 @@ skip-check:
   # hashes. InfraHouse standard: exact version pins, updated by Renovate in individual, reviewed PRs.
   - CKV_TF_1
 
+  # Skipped by Aleks's decision (2026-12-09, SEC-46 slice 6): the module is unstable and unpublished; these are
+  # to be fixed in the module before its first release.
+  # CKV_AWS_296: the DMS endpoints (source, target) don't use a customer-managed KMS key.
+  - CKV_AWS_296
+  # CKV_AWS_212: the DMS replication instance isn't encrypted with a customer-managed KMS key.
+  - CKV_AWS_212
+  # CKV_AWS_222: the DMS replication instance doesn't apply minor upgrades automatically.
+  - CKV_AWS_222
+  # CKV_AWS_158: the tasks' CloudWatch log group isn't encrypted with a KMS key.
+  - CKV_AWS_158
+  # CKV_AWS_66, CKV_AWS_338: the tasks' CloudWatch log group sets no retention; the coding standard asks for 365
+  # days.
+  - CKV_AWS_66
+  - CKV_AWS_338
+
 compact: true
 quiet: false
