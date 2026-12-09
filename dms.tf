@@ -52,6 +52,7 @@ locals {
 resource "aws_dms_replication_instance" "dms" {
   replication_instance_class  = "dms.c5.4xlarge"
   replication_instance_id     = local.dms_instance_id
+  auto_minor_version_upgrade  = true
   vpc_security_group_ids      = data.aws_db_instance.source.vpc_security_groups
   replication_subnet_group_id = aws_dms_replication_subnet_group.dms.id
   depends_on = [
@@ -275,5 +276,6 @@ resource "aws_dms_replication_task" "dms" {
 }
 
 resource "aws_cloudwatch_log_group" "dms-tasks" {
-  name = "dms-tasks-${local.dms_instance_id}"
+  name              = "dms-tasks-${local.dms_instance_id}"
+  retention_in_days = 365 # The coding standard's log retention (ISO 27001).
 }
