@@ -1,0 +1,17 @@
+# Checkov configuration: the managed Checkov Scan workflow (github-control's checkov.yml) runs
+# `checkov -d . --config-file .checkov.yml`, which fails without this file.
+
+framework:
+  - terraform
+
+skip-path:
+  - test_data
+  - examples
+
+skip-check:
+  # CKV_TF_1: Module sources use version pins from the private registry (registry.infrahouse.com), not commit
+  # hashes. InfraHouse standard: exact version pins, updated by Renovate in individual, reviewed PRs.
+  - CKV_TF_1
+
+compact: true
+quiet: false
