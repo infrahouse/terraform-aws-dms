@@ -1,2 +1,7 @@
 # make lint
 yamllint ~= 1.38
+
+# Documentation dependencies
+mkdocs-material ~= 9.7
+mkdocs-minify-plugin ~= 0.8
+mkdocs-glightbox ~= 0.4
